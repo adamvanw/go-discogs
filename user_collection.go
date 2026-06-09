@@ -89,38 +89,6 @@ func (n *Notes) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-// CollectionItemSource ...
-type CollectionItemNotes struct {
-	MediaCondition  string
-	SleeveCondition string
-	Price           string
-	Status          string
-	Notes           string
-}
-
-func (n Notes) Parse() CollectionItemNotes {
-	var parsed CollectionItemNotes
-	for _, note := range n {
-		switch note.FieldID {
-		case 1:
-			parsed.MediaCondition = note.Value
-		case 2:
-			parsed.SleeveCondition = note.Value
-		case 3:
-			parsed.Price = note.Value
-		case 6:
-			parsed.Status = note.Value
-		case 7:
-			parsed.Notes = note.Value
-		}
-	}
-	return parsed
-}
-
-func (c *CollectionItemSource) ParsedNotes() CollectionItemNotes {
-	return c.Notes.Parse()
-}
-
 type CollectionItemSource struct {
 	ID               int              `json:"id"`
 	BasicInformation BasicInformation `json:"basic_information"`
