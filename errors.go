@@ -23,4 +23,5 @@ var (
 	ErrTooManyRequests      = &Error{"too many requests"}
 	ErrUnauthorized         = &Error{"authentication required"}
 	ErrUserAgentInvalid     = &Error{"invalid user-agent"}
+	ErrInvalidPrice         = &Error{"invalid price"}
 )

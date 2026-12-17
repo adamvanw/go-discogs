@@ -93,7 +93,7 @@ func New(o *Options) (Discogs, error) {
 	impl := discogs{
 		newCollectionService(req, o.URL+"/users"),
 		newDatabaseService(req, o.URL, cur),
-		newInventoryService(req, o.URL, cur),
+		newInventoryService(req, write, o.URL),
 		newSearchService(req, o.URL+"/database/search"),
 		newMarketPlaceService(req, o.URL+"/marketplace", cur),
 		newWantlistService(req, write, o.URL+"/users"),

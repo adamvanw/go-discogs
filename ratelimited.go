@@ -271,3 +271,13 @@ func (r ratelimitedInventoryService) Inventory(ctx context.Context, username str
 	})
 	return
 }
+
+func (r ratelimitedInventoryService) NewInventoryListing(ctx context.Context, releaseId int, mediaCondition string,
+	price float32, status string, options ListingOptions) (ml *MarketplaceListing, e error) {
+	e = r.rl.Call(ctx, func() error {
+		var err error
+		ml, err = r.d.NewInventoryListing(ctx, releaseId, mediaCondition, price, status, options)
+		return err
+	})
+	return
+}
