@@ -44,7 +44,7 @@ type Listing struct {
 type PriceListing struct {
 	VeryGood     *Listing `json:"Very Good (VG),omitempty"`
 	GoodPlus     *Listing `json:"Good Plus (G+),omitempty"`
-	NearMint     *Listing `json:"Near Mint (NM or M-)"`
+	NearMint     *Listing `json:"Near Mint (NM or M-),omitempty"`
 	Good         *Listing `json:"Good (G),omitempty"`
 	VeryGoodPlus *Listing `json:"Very Good Plus (VG+),omitempty"`
 	Mint         *Listing `json:"Mint (M),omitempty"`
