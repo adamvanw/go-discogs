@@ -9,6 +9,7 @@ func RateLimited(d Discogs, rl *RateLimit) Discogs {
 	return &ratelimitedDiscogs{
 		ratelimitedCollectionService:  ratelimitedCollectionService{d: d, rl: rl},
 		ratelimitedDatabaseService:    ratelimitedDatabaseService{d: d, rl: rl},
+		ratelimitedInventoryService:   ratelimitedInventoryService{d: d, rl: rl},
 		ratelimitedSearchService:      ratelimitedSearchService{d: d, rl: rl},
 		ratelimitedMarketPlaceService: ratelimitedMarketPlaceService{d: d, rl: rl},
 		ratelimitedWantlistService:    ratelimitedWantlistService{d: d, rl: rl},
@@ -19,6 +20,7 @@ func RateLimited(d Discogs, rl *RateLimit) Discogs {
 type ratelimitedDiscogs struct {
 	ratelimitedCollectionService
 	ratelimitedDatabaseService
+	ratelimitedInventoryService
 	ratelimitedSearchService
 	ratelimitedMarketPlaceService
 	ratelimitedWantlistService
@@ -252,6 +254,20 @@ func (r ratelimitedWantlistService) UpdateWantlistItem(ctx context.Context, user
 func (r ratelimitedWantlistService) DeleteWantlistItem(ctx context.Context, username string, item WantlistItem) (e error) {
 	e = r.rl.Call(ctx, func() error {
 		return r.d.DeleteWantlistItem(ctx, username, item)
+	})
+	return
+}
+
+type ratelimitedInventoryService struct {
+	d  Discogs
+	rl *RateLimit
+}
+
+func (r ratelimitedInventoryService) Inventory(ctx context.Context, username string, status string, pagination *Pagination) (v *InventoryListings, e error) {
+	e = r.rl.Call(ctx, func() error {
+		var err error
+		v, err = r.d.Inventory(ctx, username, status, pagination)
+		return err
 	})
 	return
 }

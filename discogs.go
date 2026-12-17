@@ -36,6 +36,7 @@ type Options struct {
 type Discogs interface {
 	CollectionService
 	DatabaseService
+	InventoryService
 	MarketPlaceService
 	SearchService
 	WantlistService
@@ -44,6 +45,7 @@ type Discogs interface {
 type discogs struct {
 	CollectionService
 	DatabaseService
+	InventoryService
 	SearchService
 	MarketPlaceService
 	WantlistService
@@ -91,6 +93,7 @@ func New(o *Options) (Discogs, error) {
 	impl := discogs{
 		newCollectionService(req, o.URL+"/users"),
 		newDatabaseService(req, o.URL, cur),
+		newInventoryService(req, o.URL, cur),
 		newSearchService(req, o.URL+"/database/search"),
 		newMarketPlaceService(req, o.URL+"/marketplace", cur),
 		newWantlistService(req, write, o.URL+"/users"),
